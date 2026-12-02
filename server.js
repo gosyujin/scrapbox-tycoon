@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT || 8801; // tycoon-mill の services.json の番号と揃える
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

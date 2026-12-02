@@ -30,6 +30,6 @@ GitHub リポジトリ (`gosyujin/scrapbox-tycoon-notes`) にまとめてコミ�
 
 ```bash
 npm run build   # tsc + build-info 埋め込み + import のキャッシュバスティング
-npm run dev     # build して簡易サーバーを起動
+npm run dev     # build して簡易サーバーを起動 (http://localhost:8801)
 npm test        # build してから test/*.test.mjs を実行
 ```

@@ -67,7 +67,7 @@ tycoon が `window.tycoonShortcut = { version, handlers, insertText, onBrowse, o
 公開し、準備できたら `window` に `tycoon-shortcut-ready` を投げる。UserScript は tycoon 上では
 **自前のキー受けと Scrapbox 依存の実装を使わず、同じキー表を tycoon の実装に結びつける**。
 
-1. `@match` に `https://gosyujin.com/scrapbox-tycoon/*` を追加 (開発用に `http://localhost:8000/*` も)。
+1. `@match` に `https://gosyujin.com/scrapbox-tycoon/*` を追加 (開発用に `http://localhost:8801/*` も)。
 2. ホスト判定 `const ON_TYCOON = location.hostname !== 'scrapbox.io'` を作り、`ON_TYCOON` のときは
    - `document` の keydown と `watchElement('#text-input', ...)` を**付けない** (tycoon 側が受ける。二重発火を防ぐ)。
    - `window.tycoonShortcut` (無ければ `tycoon-shortcut-ready` を待つ) の `onBrowse` / `onSearch` / `onEditin` を
