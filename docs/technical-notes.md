@@ -101,6 +101,8 @@ fail することを確認済み)、`test/diff.test.mjs`。
 
 ## 未検証 (実機確認が必要)
 
+- **Service Worker のキャッシュ限定 (2026-12-11, sw.js)**: `localhost` での動作と、他アプリのキャッシュ(`gt-*` / `fog-data`)が残ることは確認済み。
+  本番 `https://gosyujin.com/scrapbox-tycoon/`(スコープ `/scrapbox-tycoon/`)での `?v=<sha>` の保存と、deploy ジョブの権限(`pages: write` / `id-token: write` をジョブ単位に移した)での公開成功は未確認。
 - **インデントセル・コードのガイド線 (#10)**: Chrome (デスクトップ) では空白・全角空白・タブ・混在のキャレット移動幅と
   長い URL の折り返しを確認済み。iOS Safari での `letter-spacing` / `tab-size: <length>` の効き方とキャレット位置は未確認。
 - **3-way マージ (decisions/13)**: 自動テストは Node 上のモック GitHub API のみ。実機 2 台で (1) 同じページの別行編集がマージされるか、(2) 同じ行の編集でマーカーとバナーが出て 1 タップで解消できるか、(3) 2 台が別々に解消しても競合ページが増えないか、(4) 長いページ (数百行) でマージが重くないか (`diffLines` は O(n·m)) を要確認。

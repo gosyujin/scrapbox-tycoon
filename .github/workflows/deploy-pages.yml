@@ -7,10 +7,10 @@ on:
       - 'pages/**'
   workflow_dispatch:
 
+# 既定は読み取りだけ。公開用の権限(pages / id-token)は deploy ジョブにだけ付ける。
+# build ジョブは npm の依存パッケージのコードを動かすので、サイトを差し替えられる権限を持たせない。
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -24,7 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci
+      # install スクリプトを動かさない(依存パッケージの postinstall 等を実行させない)
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - name: Stage dist and cache-bust asset URLs
         run: |
@@ -46,6 +47,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

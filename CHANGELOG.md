@@ -1,6 +1,7 @@
 # CHANGELOG
 
 1エントリ1〜3行。経緯のあるものは `docs/decisions/` にリンクする。コミットは新しい順。
+- 2026-12-11 Fixed(security): 同一オリジン(gosyujin.com)に同居する他アプリへの影響を減らした。(1) `sw.js` の activate が他アプリの Cache Storage まで消していたのを、自分の接頭辞 `scrapbox-tycoon-` のキャッシュだけ消すように変更し、キャッシュの読み出しも自分のキャッシュに限定。(2) `?v=<sha>` 付きの保存対象を `css/style.css` と `js/**/*.js` だけに限定(任意のクエリで増え続けない)。(3) `server.js` は既定で `127.0.0.1` のみ待ち受け(`HOST=0.0.0.0` で LAN に開く)、`/%` で落ちる・兄弟ディレクトリに出られる・`.git` が読める問題を修正。(4) deploy workflow の `pages: write` / `id-token: write` を deploy ジョブだけに付け、build は `npm ci --ignore-scripts`。Service Worker の実機(本番 gosyujin.com)での動作は未確認。PAT・ノート本文が同一オリジンの localStorage にある件は現状維持の課題 → [decisions/16](docs/decisions/16-token-storage-same-origin.md)
 - 2026-11-14 Changed: rules は Bash(`cat` / `sed`)で読んだファイルには自動で届かないため、その場合は先に `.claude/rules/*.md` を読むよう CLAUDE.md に書いた。
 - 2026-11-14 Changed: CLAUDE.md の同期層・エディタ・テストの注意を、ファイル別の `.claude/rules/*.md`(`paths` 付き。該当ファイルを開いたときだけ読み込まれる)に移した。不具合報告の見方・データ形の変更・Browser pane の blur など特定のファイルに結びつかない注意と、`no-store` を外さない理由は CLAUDE.md に残す(約6,200字→約2,500字)。
 - 2026-11-09 Added/Changed: ページのランダム (🔀) と削除を本家 Scrapbox の配置に合わせ、ページカード右のツールバー (ページメニュー + ランダム) に移動。ページメニューに **ピン留め** (端末ローカル、一覧の先頭に表示) と **ページを複製** を追加。 → [decisions/15](docs/decisions/15-page-menu-pin-duplicate.md)
